@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vintagestuffonly.dz — Curated Vintage</title>
+  <link rel="icon" id="fav-main" type="image/png" href="">
+  <link rel="shortcut icon" id="fav-short" href="">
+  <link rel="apple-touch-icon" id="fav-apple" href="">
+  <script>
+    (function(){const f=localStorage.getItem('saved_favicon');if(f){['fav-main','fav-short','fav-apple'].forEach(function(id){var el=document.getElementById(id);if(el)el.href=f;})}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#FFFFFF; --surface:#F5F5F5; --surface2:#EBEBEB;
+      --border:rgba(0,0,0,0.12); --border-hard:#000000;
+      --text:#000000; --muted:rgba(0,0,0,0.45); --ink:#000000;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:#FFFFFF;color:#000000;font-family:'Space Mono',monospace;overflow-x:hidden;cursor:default;}
+    a,button{cursor:pointer;}
+
+    /* ── NAV ── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2.5rem;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid #000;}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.08em;color:#000;text-decoration:none;line-height:1;}
+    .nav-logo span{color:rgba(0,0,0,0.4);}
+    .nav-links{display:flex;gap:2rem;align-items:center;}
+    .nav-links a{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(0,0,0,0.45);text-decoration:none;transition:color 0.2s;}
+    .nav-links a:hover{color:#000;}
+    .lang-switcher{display:flex;gap:0.4rem;}
+    .lang-btn{font-size:0.56rem;letter-spacing:0.12em;padding:0.2rem 0.5rem;border:1px solid #000;background:transparent;color:rgba(0,0,0,0.45);font-family:'Space Mono',monospace;transition:all 0.2s;cursor:pointer;}
+    .lang-btn.active,.lang-btn:hover{background:#000;color:#fff;border-color:#000;}
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;}
+    .hamburger span{width:24px;height:1px;background:#000;display:block;transition:all 0.3s;}
+
+    /* ── HERO ── */
+    #hero{min-height:100vh;display:flex;align-items:center;padding:8rem 2.5rem 4rem;position:relative;overflow:hidden;background:#fff;}
+    .hero-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(8rem,22vw,22rem);color:transparent;-webkit-text-stroke:1px rgba(0,0,0,0.04);white-space:nowrap;pointer-events:none;user-select:none;letter-spacing:-0.02em;}
+    .hero-content{position:relative;z-index:2;max-width:680px;}
+    .hero-eyebrow{font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:rgba(0,0,0,0.45);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.8rem;}
+    .hero-eyebrow::before{content:'';width:28px;height:1px;background:rgba(0,0,0,0.45);flex-shrink:0;}
+    .hero-title{font-family:'DM Serif Display',serif;font-size:clamp(3.2rem,8vw,7rem);line-height:0.92;font-style:italic;margin-bottom:1.5rem;color:#000;}
+    .hero-title strong{font-style:normal;font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,9vw,8rem);letter-spacing:0.02em;display:block;color:#000;}
+    .hero-sub{font-size:0.7rem;line-height:2;color:rgba(0,0,0,0.45);max-width:380px;margin-bottom:2.5rem;}
+    .hero-cta{display:inline-flex;align-items:center;gap:0.8rem;background:#000;color:#fff;padding:0.9rem 2rem;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;font-family:'Space Mono',monospace;font-weight:700;border:2px solid #000;text-decoration:none;transition:all 0.3s;position:relative;overflow:hidden;}
+    .hero-cta::after{content:'';position:absolute;inset:0;background:#fff;transform:translateX(-101%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);}
+    .hero-cta:hover{color:#000;}
+    .hero-cta:hover::after{transform:translateX(0);}
+    .hero-cta span{position:relative;z-index:1;}
+    .hero-img-block{position:absolute;right:0;top:0;bottom:0;width:45%;overflow:hidden;}
+    /* Original colors — no CSS filter */
+    .hero-img-block img{width:100%;height:100%;object-fit:cover;}
+    .hero-img-block::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,#fff 0%,transparent 50%);z-index:1;}
+    .hero-tag{position:absolute;bottom:3rem;right:2.5rem;font-size:0.56rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,0,0,0.45);writing-mode:vertical-rl;z-index:10;}
+    .scroll-line{position:absolute;bottom:2rem;left:2.5rem;display:flex;align-items:center;gap:0.8rem;font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,0,0,0.45);}
+    .scroll-line::before{content:'';width:34px;height:1px;background:rgba(0,0,0,0.45);animation:sp 2s infinite;}
+    @keyframes sp{0%,100%{width:34px;opacity:1;}50%{width:12px;opacity:0.2;}}
+
+    /* ── MARQUEE ── */
+    .marquee-wrap{overflow:hidden;padding:0.75rem 0;background:#000;position:relative;z-index:2;}
+    .marquee-track{display:flex;gap:3rem;animation:marquee 22s linear infinite;white-space:nowrap;}
+    .marquee-item{font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.15em;color:#fff;display:flex;align-items:center;gap:3rem;}
+    .marquee-dot{width:5px;height:5px;background:rgba(255,255,255,0.35);border-radius:50%;}
+    @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+    /* ── SHOP ── */
+    #shop{padding:5rem 2.5rem 3rem;position:relative;z-index:2;background:#fff;}
+    .section-header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;}
+    .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,5rem);letter-spacing:0.03em;line-height:1;color:#000;}
+    .section-count{font-size:0.56rem;letter-spacing:0.2em;color:rgba(0,0,0,0.45);text-transform:uppercase;}
+    .search-wrap{position:relative;max-width:480px;margin-bottom:3rem;}
+    .search-input{width:100%;padding:0.85rem 1rem 0.85rem 3rem;border:1px solid #000;background:#fff;color:#000;font-family:'Space Mono',monospace;font-size:0.7rem;outline:none;transition:border-width 0.15s;}
+    .search-input::placeholder{color:rgba(0,0,0,0.45);}
+    .search-input:focus{border-width:2px;}
+    .search-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:rgba(0,0,0,0.45);font-size:0.9rem;}
+    .filter-tabs{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+    .filter-tab{font-size:0.56rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.4rem 1rem;border:1px solid #000;background:transparent;color:rgba(0,0,0,0.45);font-family:'Space Mono',monospace;transition:all 0.2s;cursor:pointer;}
+    .filter-tab.active,.filter-tab:hover{background:#000;color:#fff;border-color:#000;}
+
+    /* ── PRODUCT GRID — fills gaps with auto-fill ── */
+    #product-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:1px;
+      background:#FFFFFF;
+      border:1px solid #FFFFFF;
+    }
+    .product-card{background:#fff;overflow:hidden;position:relative;transition:opacity 0.35s ease,transform 0.35s ease;}
+    .product-card.hidden{opacity:0;transform:scale(0.97);pointer-events:none;position:absolute;visibility:hidden;}
+    .product-card:hover .card-img img{transform:scale(1.04);}
+    .card-img{aspect-ratio:3/4;overflow:hidden;position:relative;}
+    /* Original vibrant colors — NO grayscale, NO sepia, NO CSS filter whatsoever */
+    .card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);}
+    .card-img-placeholder{width:100%;height:100%;background:#EBEBEB;display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+    .card-badge{position:absolute;top:1rem;left:1rem;font-size:0.5rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.22rem 0.55rem;font-family:'Space Mono',monospace;z-index:2;}
+    .badge-instock{background:#000;color:#fff;}
+    .badge-soldout{background:#fff;color:rgba(0,0,0,0.45);border:1px solid rgba(0,0,0,0.12);}
+    .card-overlay{position:absolute;inset:0;background:rgba(255,255,255,0.88);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;z-index:3;}
+    .product-card:hover .card-overlay{opacity:1;}
+    .card-overlay-btn{background:#000;color:#fff;border:2px solid #000;padding:0.7rem 1.8rem;font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;font-family:'Space Mono',monospace;font-weight:700;transition:all 0.2s;cursor:pointer;}
+    .card-overlay-btn:hover{background:#fff;color:#000;}
+    .card-body{padding:1rem;border-top:1px solid rgba(0,0,0,0.08);}
+    .card-name{font-family:'DM Serif Display',serif;font-size:0.92rem;line-height:1.3;margin-bottom:0.3rem;color:#000;}
+    .card-sizes{font-size:0.54rem;letter-spacing:0.12em;color:rgba(0,0,0,0.45);text-transform:uppercase;margin-bottom:0.5rem;}
+    .card-footer{display:flex;align-items:center;justify-content:space-between;}
+    .card-price{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.05em;color:#000;}
+    .skeleton-card{background:#F5F5F5;}
+    .skeleton-img{aspect-ratio:3/4;background:linear-gradient(90deg,#F5F5F5 25%,#EBEBEB 50%,#F5F5F5 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+    .skeleton-line{height:12px;margin:12px;background:linear-gradient(90deg,#F5F5F5 25%,#EBEBEB 50%,#F5F5F5 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+    .skeleton-line.short{width:55%;}
+    @keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+    .empty-state{grid-column:1/-1;text-align:center;padding:5rem 1rem;display:none;background:#F5F5F5;}
+    .empty-state.visible{display:block;}
+    .empty-state h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:rgba(0,0,0,0.45);}
+
+    /* ── MODAL ── */
+    .modal-overlay{position:fixed;inset:0;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;}
+    .modal-overlay.open{display:flex;}
+    .modal{background:#fff;border:2px solid #000;width:100%;max-width:500px;padding:2.5rem;animation:modalIn 0.3s cubic-bezier(0.4,0,0.2,1);position:relative;max-height:90vh;overflow-y:auto;}
+    @keyframes modalIn{from{transform:translateY(16px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    .modal-close{position:absolute;top:1.2rem;right:1.2rem;background:none;border:none;font-size:1.1rem;color:rgba(0,0,0,0.45);transition:color 0.2s;cursor:pointer;}
+    .modal-close:hover{color:#000;}
+    .modal-eyebrow{font-size:0.56rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(0,0,0,0.45);margin-bottom:0.5rem;}
+    .modal-title{font-family:'DM Serif Display',serif;font-size:1.8rem;margin-bottom:0.4rem;font-style:italic;color:#000;}
+    .modal-product-name{font-size:0.66rem;color:rgba(0,0,0,0.45);letter-spacing:0.1em;margin-bottom:2rem;}
+    .form-group{margin-bottom:1.2rem;}
+    .form-label{display:block;font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.4rem;color:rgba(0,0,0,0.45);}
+    .form-input,.form-select{width:100%;padding:0.75rem 1rem;border:1px solid #000;background:#fff;color:#000;font-family:'Space Mono',monospace;font-size:0.75rem;outline:none;transition:border-width 0.15s;}
+    .form-input:focus,.form-select:focus{border-width:2px;}
+    .form-select option{background:#fff;}
+    .size-selector{display:flex;gap:0.5rem;flex-wrap:wrap;}
+    .size-btn{padding:0.4rem 0.8rem;border:1px solid #000;background:transparent;color:rgba(0,0,0,0.45);font-family:'Space Mono',monospace;font-size:0.62rem;transition:all 0.2s;cursor:pointer;}
+    .size-btn.selected,.size-btn:hover{background:#000;color:#fff;border-color:#000;}
+
+    /* ── COLOR PICKER ── */
+    .color-picker-group{margin-bottom:1.2rem;}
+    .color-tiles{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.4rem;}
+    .color-tile{padding:0.35rem 0.75rem;border:1px solid #000;background:transparent;color:rgba(0,0,0,0.45);font-family:'Space Mono',monospace;font-size:0.6rem;transition:all 0.2s;cursor:pointer;display:flex;align-items:center;gap:0.4rem;letter-spacing:0.05em;}
+    .color-tile:hover{border-color:#000;color:#000;}
+    .color-tile.selected{background:#000;color:#fff;border-color:#000;}
+    .color-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,0.2);flex-shrink:0;}
+
+    .submit-btn{width:100%;padding:0.9rem;background:#000;color:#fff;border:2px solid #000;font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;font-family:'Space Mono',monospace;font-weight:700;margin-top:0.5rem;transition:all 0.2s;cursor:pointer;}
+    .submit-btn:hover{background:#fff;color:#000;}
+    .submit-btn:disabled{opacity:0.4;cursor:not-allowed;}
+
+    /* ── TOAST ── */
+    #toast-container{position:fixed;bottom:2rem;right:2rem;z-index:9000;display:flex;flex-direction:column;gap:0.7rem;}
+    .toast{padding:0.75rem 1.3rem;font-size:0.6rem;letter-spacing:0.1em;font-family:'Space Mono',monospace;display:flex;align-items:center;gap:0.6rem;animation:toastIn 0.3s ease;min-width:240px;border:1px solid #000;}
+    .toast.success{background:#000;color:#fff;}
+    .toast.error{background:#fff;color:#CC0000;border-color:#CC0000;}
+    @keyframes toastIn{from{transform:translateX(16px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+    /* ── ABOUT ── */
+    #about{padding:6rem 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2;border-top:1px solid #000;background:#fff;}
+    .about-label{font-size:0.56rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(0,0,0,0.45);margin-bottom:1rem;display:flex;align-items:center;gap:0.7rem;}
+    .about-label::before{content:'';width:20px;height:1px;background:rgba(0,0,0,0.45);}
+    .about-heading{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.5rem);line-height:1.15;font-style:italic;margin-bottom:1.5rem;color:#000;}
+    .about-body{font-size:0.68rem;line-height:2;color:rgba(0,0,0,0.45);max-width:400px;}
+    .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+    .stat-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:#000;line-height:1;}
+    .stat-label{font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,0,0,0.45);}
+
+    /* ── FOOTER — pure white, no black section ── */
+    footer{border-top:1px solid #000;padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.54rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(0,0,0,0.45);background:#FFFFFF;position:relative;z-index:2;margin:0;}
+
+    /* ── MOBILE NAV ── */
+    #mobile-nav{position:fixed;inset:0;top:60px;background:#fff;z-index:90;display:none;flex-direction:column;padding:2rem 2.5rem;gap:1.5rem;border-top:1px solid #000;}
+    #mobile-nav.open{display:flex;}
+    #mobile-nav a{font-size:1.8rem;font-family:'Bebas Neue',sans-serif;letter-spacing:0.05em;text-decoration:none;color:#000;}
+
+    /* ── RTL ── */
+    [dir="rtl"] .hero-img-block{right:auto;left:0;}
+    [dir="rtl"] .hero-img-block::before{background:linear-gradient(to left,#fff 0%,transparent 50%);}
+    [dir="rtl"] .hero-tag{right:auto;left:2.5rem;}
+
+    @media(max-width:900px){
+      #hero{padding:7rem 1.5rem 3rem;}
+      .hero-img-block{display:none;}
+      #about{grid-template-columns:1fr;gap:2rem;}
+      .nav-links{display:none;}
+      .hamburger{display:flex;}
+      #shop{padding:3rem 1.5rem;}
+      nav{padding:1rem 1.5rem;}
+      #mobile-lang{display:flex!important;}
+    }
+    @media(max-width:480px){
+      #product-grid{grid-template-columns:1fr 1fr;}
+      .card-body{padding:0.65rem;}
+      .card-name{font-size:0.8rem;}
+      .card-price{font-size:1.1rem;}
+      .modal{padding:1.5rem;}
+    }
+  </style>
+</head>
+<body>
+<div id="toast-container"></div>
+
+<nav id="main-nav">
+  <a href="#" class="nav-logo">vintagestuffonly<span>.dz</span></a>
+  <div class="nav-links" id="desktop-nav">
+    <a href="#shop" data-i18n="nav_shop">Shop</a>
+    <a href="#about" data-i18n="nav_about">About</a>
+    <div class="lang-switcher">
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('ar')">AR</button>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div class="lang-switcher" id="mobile-lang" style="display:none;">
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('ar')">AR</button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="mobile-nav">
+  <a href="#shop" onclick="toggleMobileNav()" data-i18n="nav_shop">Shop</a>
+  <a href="#about" onclick="toggleMobileNav()" data-i18n="nav_about">About</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">VINTAGE</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-i18n="hero_eyebrow">Curated Vintage — Algeria</div>
+    <h1 class="hero-title">
+      <span data-i18n="hero_title_1">Wear the</span>
+      <strong data-i18n="hero_title_2">Story</strong>
+    </h1>
+    <p class="hero-sub" data-i18n="hero_sub">Rare, one-of-a-kind pieces sourced and styled with intention. Every item tells a story worth wearing.</p>
+    <a href="#shop" class="hero-cta"><span data-i18n="hero_cta">↓ Browse Collection</span></a>
+  </div>
+  <div class="hero-img-block">
+    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&auto=format&fit=crop&q=80" alt="Vintage fashion" />
+  </div>
+  <div class="hero-tag">vintagestuffonly.dz</div>
+  <div class="scroll-line"><span data-i18n="scroll_hint">Scroll</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="section-header">
+    <h2 class="section-title" data-i18n="shop_title">Collection</h2>
+    <span class="section-count" id="product-count"></span>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="search" class="search-input" id="search-input" data-i18n-placeholder="search_placeholder" placeholder="Search pieces…" />
+  </div>
+  <div class="filter-tabs" id="filter-tabs">
+    <button class="filter-tab active" data-filter="all" data-i18n="filter_all">All</button>
+    <button class="filter-tab" data-filter="in stock" data-i18n="filter_instock">In Stock</button>
+    <button class="filter-tab" data-filter="sold out" data-i18n="filter_soldout">Sold Out</button>
+  </div>
+  <div id="product-grid">
+    <!-- Skeleton loaders -->
+    <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+    <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+    <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+    <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <div class="about-label" data-i18n="about_label">Our Philosophy</div>
+    <h2 class="about-heading" data-i18n="about_heading">Fashion that finds you.</h2>
+    <p class="about-body" data-i18n="about_body">We believe the most personal style is found, not bought new. Each piece is hand-selected for its history, quality, and character.</p>
+  </div>
+  <div class="about-stats">
+    <div>
+      <div class="stat-num" id="stat-items">0</div>
+      <div class="stat-label" data-i18n="stat_items">Curated Pieces</div>
+    </div>
+    <div>
+      <div class="stat-num">58</div>
+      <div class="stat-label" data-i18n="stat_wilayas">Wilayas Shipped</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label" data-i18n="stat_authentic">Authentic</div>
+    </div>
+    <div>
+      <div class="stat-num">∞</div>
+      <div class="stat-label" data-i18n="stat_stories">Stories</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER — pure white, no black section -->
+<footer>
+  <span data-i18n="footer_handmade">Curated with care — Algeria</span>
+  <span>© 2025 vintagestuffonly.dz</span>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-eyebrow" data-i18n="modal_eyebrow">Place Your Order</div>
+    <div class="modal-title" data-i18n="modal_title">Reserve This Piece</div>
+    <div class="modal-product-name" id="modal-product-name"></div>
+
+    <div class="form-group">
+      <label class="form-label" data-i18n="form_name">Full Name</label>
+      <input type="text" class="form-input" id="order-name" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="form_phone">Phone Number</label>
+      <input type="tel" class="form-input" id="order-phone" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="form_wilaya">Wilaya</label>
+      <select class="form-select" id="order-wilaya">
+        <option value="">— Select —</option>
+        <option>Adrar</option><option>Chlef</option><option>Laghouat</option><option>Oum El Bouaghi</option>
+        <option>Batna</option><option>Béjaïa</option><option>Biskra</option><option>Béchar</option>
+        <option>Blida</option><option>Bouira</option><option>Tamanrasset</option><option>Tébessa</option>
+        <option>Tlemcen</option><option>Tiaret</option><option>Tizi Ouzou</option><option>Alger</option>
+        <option>Djelfa</option><option>Jijel</option><option>Sétif</option><option>Saïda</option>
+        <option>Skikda</option><option>Sidi Bel Abbès</option><option>Annaba</option><option>Guelma</option>
+        <option>Constantine</option><option>Médéa</option><option>Mostaganem</option><option>M'Sila</option>
+        <option>Mascara</option><option>Ouargla</option><option>Oran</option><option>El Bayadh</option>
+        <option>Illizi</option><option>Bordj Bou Arréridj</option><option>Boumerdès</option><option>El Tarf</option>
+        <option>Tindouf</option><option>Tissemsilt</option><option>El Oued</option><option>Khenchela</option>
+        <option>Souk Ahras</option><option>Tipaza</option><option>Mila</option><option>Aïn Defla</option>
+        <option>Naâma</option><option>Aïn Témouchent</option><option>Ghardaïa</option><option>Relizane</option>
+        <option>Timimoun</option><option>Bordj Badji Mokhtar</option><option>Ouled Djellal</option>
+        <option>Béni Abbès</option><option>In Salah</option><option>In Guezzam</option><option>Touggourt</option>
+        <option>Djanet</option><option>El M'Ghair</option><option>El Meniaa</option>
+      </select>
+    </div>
+
+    <div class="color-picker-group" id="color-group" style="display:none;">
+      <label class="form-label" data-i18n="form_color">Select Color</label>
+      <div class="color-tiles" id="color-selector"></div>
+    </div>
+
+    <div class="form-group" id="size-group" style="display:none;">
+      <label class="form-label" data-i18n="form_size">Select Size</label>
+      <div class="size-selector" id="size-selector"></div>
+    </div>
+
+    <input type="hidden" id="order-product" />
+    <input type="hidden" id="order-price" />
+    <input type="hidden" id="order-size" value="" />
+    <input type="hidden" id="order-color" value="" />
+    <button class="submit-btn" id="submit-order" onclick="submitOrder()" data-i18n="form_submit">Confirm Order</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ══════════════════════════════════════
+// SUPABASE CONFIG — reads from localStorage
+// ══════════════════════════════════════
+function getSupabaseUrl() { return (localStorage.getItem('vso_supabase_url') || '').trim().replace(/\/$/, ''); }
+function getSupabaseKey() { return (localStorage.getItem('vso_supabase_key') || '').trim(); }
+
+function sbHeaders() {
+  const key = getSupabaseKey();
+  return {
+    'Content-Type': 'application/json',
+    'apikey': key,
+    'Authorization': 'Bearer ' + key
+  };
+}
+
+// ══════════════════════════════════════
+// TRANSLATIONS
+// ══════════════════════════════════════
+const TRANSLATIONS = {
+  en:{nav_shop:'Shop',nav_about:'About',hero_eyebrow:'Curated Vintage — Algeria',hero_title_1:'Wear the',hero_title_2:'Story',hero_sub:'Rare, one-of-a-kind pieces sourced and styled with intention. Every item tells a story worth wearing.',hero_cta:'↓ Browse Collection',scroll_hint:'Scroll',shop_title:'Collection',filter_all:'All',filter_instock:'In Stock',filter_soldout:'Sold Out',search_placeholder:'Search pieces…',about_label:'Our Philosophy',about_heading:'Fashion that finds you.',about_body:'We believe the most personal style is found, not bought new. Each piece is hand-selected for its history, quality, and character.',stat_items:'Curated Pieces',stat_wilayas:'Wilayas Shipped',stat_authentic:'Authentic',stat_stories:'Stories',modal_eyebrow:'Place Your Order',modal_title:'Reserve This Piece',form_name:'Full Name',form_phone:'Phone Number',form_wilaya:'Wilaya',form_color:'Select Color',form_size:'Select Size',form_submit:'Confirm Order',footer_handmade:'Curated with care — Algeria',order_btn:'Order Now',toast_order_ok:'✓ Order placed successfully!',toast_order_err:'✕ Could not submit. Try again.',status_instock:'In Stock',status_soldout:'Sold Out'},
+  fr:{nav_shop:'Boutique',nav_about:'À Propos',hero_eyebrow:'Vintage Curé — Algérie',hero_title_1:'Porter',hero_title_2:"L'Histoire",hero_sub:"Des pièces rares et uniques, sélectionnées avec soin. Chaque article raconte une histoire qui mérite d'être portée.",hero_cta:'↓ Voir la Collection',scroll_hint:'Défiler',shop_title:'Collection',filter_all:'Tout',filter_instock:'En Stock',filter_soldout:'Épuisé',search_placeholder:'Rechercher…',about_label:'Notre Philosophie',about_heading:'La mode qui vous trouve.',about_body:"Nous croyons que le style le plus personnel se trouve, pas s'achète neuf.",stat_items:'Pièces Sélectionnées',stat_wilayas:'Wilayas Livrées',stat_authentic:'Authentique',stat_stories:'Histoires',modal_eyebrow:'Passer Commande',modal_title:'Réserver Cette Pièce',form_name:'Nom Complet',form_phone:'Numéro de Téléphone',form_wilaya:'Wilaya',form_color:'Choisir la Couleur',form_size:'Choisir la Taille',form_submit:'Confirmer la Commande',footer_handmade:'Curé avec soin — Algérie',order_btn:'Commander',toast_order_ok:'✓ Commande passée avec succès!',toast_order_err:'✕ Impossible de soumettre. Réessayez.',status_instock:'En Stock',status_soldout:'Épuisé'},
+  ar:{nav_shop:'المتجر',nav_about:'من نحن',hero_eyebrow:'ملابس متنوعة — الجزائر',hero_title_1:'ارتدِ',hero_title_2:'القصة',hero_sub:'قطع نادرة وفريدة من نوعها، مختارة بعناية. كل قطعة تحكي قصة تستحق أن تُرتدى.',hero_cta:'↓ استعرض المجموعة',scroll_hint:'تمرير',shop_title:'المجموعة',filter_all:'الكل',filter_instock:'متوفر',filter_soldout:'نفد',search_placeholder:'ابحث عن قطعة…',about_label:'فلسفتنا',about_heading:'الموضة التي تجدك.',about_body:'نؤمن بأن الأسلوب الشخصي الحقيقي يُكتشف لا يُشترى.',stat_items:'قطعة مختارة',stat_wilayas:'ولاية تُشحن',stat_authentic:'أصيل ١٠٠٪',stat_stories:'قصص',modal_eyebrow:'تقديم الطلب',modal_title:'احجز هذه القطعة',form_name:'الاسم الكامل',form_phone:'رقم الهاتف',form_wilaya:'الولاية',form_color:'اختر اللون',form_size:'اختر المقاس',form_submit:'تأكيد الطلب',footer_handmade:'بعناية واهتمام — الجزائر',order_btn:'اطلب الآن',toast_order_ok:'✓ تم تقديم الطلب بنجاح!',toast_order_err:'✕ تعذر إرسال الطلب. حاول مجدداً.',status_instock:'متوفر',status_soldout:'نفد'}
+};
+
+let currentLang='en';
+function detectLang(){const n=navigator.language||'en';if(n.startsWith('ar'))return'ar';if(n.startsWith('fr'))return'fr';return'en';}
+function setLang(lang){
+  currentLang=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  const t=TRANSLATIONS[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.dataset.i18nPlaceholder;if(t[k])el.placeholder=t[k];});
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase()===lang));
+  renderProducts(allProducts);
+}
+
+// Marquee
+(function(){
+  const t=document.getElementById('marquee-track');
+  const items=['VINTAGE STUFF ONLY','DZ','CURATED','AUTHENTIC','ONE OF A KIND','ALGERIA','SLOW FASHION','PRELOVED'];
+  const d=[...items,...items];
+  t.innerHTML=d.map(x=>`<span class="marquee-item">${x}<span class="marquee-dot"></span></span>`).join('');
+})();
+
+let allProducts=[],activeFilter='all';
+
+// ══════════════════════════════════════
+// FETCH PRODUCTS FROM SUPABASE
+// ══════════════════════════════════════
+async function fetchProducts() {
+  const url = getSupabaseUrl();
+  const key = getSupabaseKey();
+  try {
+    if (!url || !key) throw new Error('no-config');
+    const r = await fetch(
+      `${url}/rest/v1/products?select=*&order=id.desc`,
+      { headers: sbHeaders() }
+    );
+    if (!r.ok) throw new Error('fetch-failed');
+    const raw = await r.json();
+    // Normalize Supabase column names
+    allProducts = raw.map(p => ({
+      Name:      p.name      || '',
+      Price:     p.price     || '0',
+      Image_URL: p.image_url || '',
+      Status:    p.status    || 'In Stock',
+      Sizes:     p.sizes     || '',
+      Colors:    p.colors    || ''
+    }));
+  } catch {
+    allProducts = demo();
+  }
+  renderProducts(allProducts);
+  animateCounter();
+}
+
+function demo(){return[
+  {Name:'Oversized Denim Jacket',Price:'2800',Image_URL:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&auto=format&fit=crop&q=80',Status:'In Stock',Sizes:'S,M,L,XL',Colors:'Indigo,Black'},
+  {Name:'Y2K Satin Slip Dress',Price:'3500',Image_URL:'https://images.unsplash.com/photo-1566479179817-3d95ce58e8c5?w=600&auto=format&fit=crop&q=80',Status:'In Stock',Sizes:'XS,S,M',Colors:'White,Ivory,Blush'},
+  {Name:'Leather Moto Jacket',Price:'7200',Image_URL:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format&fit=crop&q=80',Status:'Sold Out',Sizes:'M,L',Colors:'Black,Brown'},
+  {Name:'Cargo Wide Leg Pants',Price:'1900',Image_URL:'https://images.unsplash.com/photo-1594938298603-c8148c4b4e43?w=600&auto=format&fit=crop&q=80',Status:'In Stock',Sizes:'S,M,L,XL,XXL',Colors:'Khaki,Black,Olive'},
+  {Name:'Vintage Band Tee',Price:'1200',Image_URL:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&auto=format&fit=crop&q=80',Status:'In Stock',Sizes:'XS,S,M,L',Colors:'White,Black'},
+  {Name:'Plaid Blazer Set',Price:'4800',Image_URL:'https://images.unsplash.com/photo-1548624313-0396c75e4b1a?w=600&auto=format&fit=crop&q=80',Status:'Sold Out',Sizes:'S,M',Colors:'Grey,Brown'},
+  {Name:'Cropped Puffer Vest',Price:'2200',Image_URL:'https://images.unsplash.com/photo-1605763240000-7e93b172d754?w=600&auto=format&fit=crop&q=80',Status:'In Stock',Sizes:'S,M,L',Colors:'Black,Cream'},
+  {Name:'Silk Slip Blouse',Price:'1600',Image_URL:'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&auto=format&fit=crop&q=80',Status:'In Stock',Sizes:'XS,S,M',Colors:'Blush,White,Black'},
+];}
+
+function renderProducts(products){
+  const grid=document.getElementById('product-grid'),t=TRANSLATIONS[currentLang];
+  if(!products.length){grid.innerHTML=`<div class="empty-state visible"><h3>No items found</h3></div>`;return;}
+  grid.innerHTML=products.map((p)=>{
+    const inStock=(p.Status||'').toLowerCase().includes('in stock')||(p.Status||'').toLowerCase().includes('متوفر')||(p.Status||'').toLowerCase()==='en stock';
+    const sl=inStock?t.status_instock:t.status_soldout;
+    const sizes=p.Sizes?p.Sizes.split(',').map(s=>s.trim()).filter(Boolean):[];
+    const firstImg=(p.Image_URL||'').split(',')[0].trim();
+    const pj=JSON.stringify(p).replace(/"/g,'&quot;');
+    return`<div class="product-card" data-name="${(p.Name||'').toLowerCase()}" data-status="${(p.Status||'').toLowerCase()}">
+      <div class="card-img">
+        ${firstImg?`<img src="${firstImg}" alt="${p.Name||''}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=card-img-placeholder>👗</div>'" />`:`<div class="card-img-placeholder">👗</div>`}
+        <span class="card-badge ${inStock?'badge-instock':'badge-soldout'}">${sl}</span>
+        ${inStock?`<div class="card-overlay"><button class="card-overlay-btn" onclick="openOrderModal(${pj})">${t.order_btn}</button></div>`:''}
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">${p.Name||'Unnamed Piece'}</h3>
+        ${sizes.length?`<p class="card-sizes">${sizes.join(' · ')}</p>`:''}
+        <div class="card-footer"><span class="card-price">${Number(p.Price||0).toLocaleString()} DZD</span></div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('product-count').textContent=`${products.length} ${currentLang==='ar'?'قطعة':currentLang==='fr'?'pièces':'items'}`;
+}
+
+document.getElementById('search-input').addEventListener('input',function(){filterSearch(this.value.toLowerCase().trim(),activeFilter);});
+
+function filterSearch(q,f){
+  renderProducts(allProducts.filter(p=>{
+    const n=(p.Name||'').toLowerCase(),s=(p.Status||'').toLowerCase();
+    const ms=!q||n.includes(q);
+    const mf=f==='all'||(f==='in stock'&&(s.includes('in stock')||s.includes('متوفر')||s==='en stock'))||(f==='sold out'&&(s.includes('sold')||s.includes('نفد')||s.includes('épuisé')));
+    return ms&&mf;
+  }));
+}
+
+document.getElementById('filter-tabs').addEventListener('click',function(e){
+  const b=e.target.closest('.filter-tab');if(!b)return;
+  document.querySelectorAll('.filter-tab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');activeFilter=b.dataset.filter;
+  filterSearch(document.getElementById('search-input').value.toLowerCase(),activeFilter);
+});
+
+function animateCounter(){
+  const el=document.getElementById('stat-items'),target=allProducts.length;
+  let c=0;const iv=setInterval(()=>{c+=Math.ceil(target/20);if(c>=target){c=target;clearInterval(iv);}el.textContent=c;},50);
+}
+
+// ══════════════════════════════════════
+// ORDER MODAL WITH COLOR PICKER
+// ══════════════════════════════════════
+let currentProduct=null;
+
+function openOrderModal(p){
+  currentProduct=p;
+  document.getElementById('modal-product-name').textContent=p.Name;
+  document.getElementById('order-product').value=p.Name;
+  document.getElementById('order-price').value=p.Price;
+  ['order-name','order-phone'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('order-wilaya').value='';
+  document.getElementById('order-size').value='';
+  document.getElementById('order-color').value='';
+
+  // Size picker
+  const sizes=p.Sizes?p.Sizes.split(',').map(s=>s.trim()).filter(Boolean):[];
+  const sg=document.getElementById('size-group'),ss=document.getElementById('size-selector');
+  if(sizes.length){
+    sg.style.display='block';
+    ss.innerHTML=sizes.map(s=>`<button class="size-btn" onclick="selectSize(this,'${s}')">${s}</button>`).join('');
+  } else {
+    sg.style.display='none';
+  }
+
+  // Color picker
+  const colors=p.Colors?p.Colors.split(',').map(c=>c.trim()).filter(Boolean):[];
+  const cg=document.getElementById('color-group'),cs=document.getElementById('color-selector');
+  if(colors.length){
+    cg.style.display='block';
+    cs.innerHTML=colors.map(c=>{
+      const dotStyle=`background:${c}`;
+      return `<button class="color-tile" onclick="selectColor(this,'${c}')">
+        <span class="color-dot" style="${dotStyle}"></span>${c}
+      </button>`;
+    }).join('');
+  } else {
+    cg.style.display='none';
+  }
+
+  document.getElementById('order-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){document.getElementById('order-modal').classList.remove('open');document.body.style.overflow='';}
+
+function selectSize(btn,size){
+  document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('order-size').value=size;
+}
+
+function selectColor(btn,color){
+  document.querySelectorAll('.color-tile').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('order-color').value=color;
+}
+
+document.getElementById('order-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ══════════════════════════════════════
+// ORDER SUBMISSION — Supabase orders table
+// ══════════════════════════════════════
+async function submitOrder(){
+  const t=TRANSLATIONS[currentLang];
+  const full_name   = document.getElementById('order-name').value.trim();
+  const phone       = document.getElementById('order-phone').value.trim();
+  const wilaya      = document.getElementById('order-wilaya').value;
+  const product_name= document.getElementById('order-product').value;
+  const size        = document.getElementById('order-size').value;
+  const color       = document.getElementById('order-color').value;
+
+  if(!full_name||!phone||!wilaya){showToast('Please fill all required fields.','error');return;}
+
+  const url = getSupabaseUrl();
+  const key = getSupabaseKey();
+  if(!url||!key){showToast('Store not configured yet. Please try again later.','error');return;}
+
+  const btn=document.getElementById('submit-order');
+  btn.disabled=true;btn.textContent='…';
+
+  try{
+    const r=await fetch(`${url}/rest/v1/orders`,{
+      method:'POST',
+      headers:{...sbHeaders(),'Prefer':'return=minimal'},
+      body:JSON.stringify({
+        full_name,
+        phone,
+        wilaya,
+        product_name,
+        color,
+        size,
+        status:'Pending'
+      })
+    });
+    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||'HTTP '+r.status);}
+    showToast(t.toast_order_ok,'success');
+    closeModal();
+  }catch(err){
+    console.error('Order error:',err);
+    showToast(t.toast_order_err,'error');
+  }
+  finally{btn.disabled=false;btn.textContent=t.form_submit;}
+}
+
+function showToast(msg,type='success'){
+  const c=document.getElementById('toast-container'),t=document.createElement('div');
+  t.className=`toast ${type}`;t.textContent=msg;c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(16px)';t.style.transition='all 0.3s';setTimeout(()=>t.remove(),350);},3500);
+}
+
+function toggleMobileNav(){document.getElementById('mobile-nav').classList.toggle('open');}
+
+// ── BOOT (no AOS) ──
+(function init(){setLang(detectLang());fetchProducts();})();
+</script>
+</body>
+</html>
